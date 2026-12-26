@@ -1,0 +1,100 @@
+[hidden] { display: none !important; }
+.vg-connection { font-size: 14px; color: #bd2636; text-align: center; }
+.vg-modes { display: grid; gap: 9px; margin: 16px 0; text-align: left; }
+.vg-modes label { font-weight: 700; color: var(--christmas-green, #184c37); }
+.vg-modes select, .vg-modes input {
+    width: 100%; font: inherit; padding: 10px; border-radius: 8px;
+    border: 1px solid #b4c9bb; background: white; color: #184c37;
+}
+.vg-modes label input { margin-top: 5px; }
+.vg-identity { display: flex; flex-direction: column; gap: 5px; min-width: 0; flex: 1; overflow-wrap: anywhere; text-align: left; }
+.player-card.vg-first {
+    background: #184c37 !important; border: 2px solid #184c37 !important;
+    color: #ffffff !important; box-shadow: 0 0 0 3px #99cbb0;
+}
+.player-card.vg-first .player-score { color: white; }
+.vg-first-badge {
+    align-self: flex-start; border-radius: 4px; padding: 2px 8px;
+    color: #184c37; background: white; font-size: 12px; font-weight: 800; letter-spacing: .7px;
+}
+.vg-excluded { opacity: .6; }
+.vg-result { font-size: 12px; font-variant-numeric: tabular-nums; font-weight: 700; color: inherit; }
+.vg-note { font-size: 14px; color: #597064; }
+.vg-primary, .vg-secondary, .vg-danger {
+    padding: 10px 12px; border: 1px solid transparent; font-size: 15px; border-radius: 8px; cursor: pointer;
+}
+.vg-primary { background: #184c37; color: white; }
+.vg-secondary { background: #edf4ee; color: #184c37; border-color: #d4e1d7; }
+.vg-danger { background: #bd2636; color: white; }
+.vg-cards {
+    margin: 24px 0 0; padding-top: 18px; border-top: 1px solid #d4e1d7;
+    text-align: left;
+}
+.vg-card-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.vg-card-actions button { flex: 1 1 auto; }
+.vg-card-request { border: 1px solid #d4e1d7; padding: 12px; margin: 10px 0; border-radius: 8px; background: #edf4ee; }
+.vg-card-option {
+    display: flex; flex-direction: column; gap: 7px; width: 100%; text-align: left;
+    color: #184c37; background: #edf4ee; border: 1px solid #d4e1d7;
+    padding: 14px; border-radius: 10px; margin: 9px 0; font-size: 15px;
+}
+.vg-card-option span { font-weight: normal; font-size: 14px; }
+.vg-chosen-card { background: #184c37; color: white; border-radius: 10px; padding: 15px; }
+.vg-chosen-card h3, .vg-chosen-card p { color: white; }
+.vg-card-use { background: white; color: #184c37; padding: 10px; width: 100%; font-size: 16px; }
+.vg-cards button:disabled, .vg-modes button:disabled { opacity: .5; cursor: not-allowed; }
+
+/* Finish Order: visible, unique ordinal positions, sorted ahead of unqueued players. */
+.vg-queue-rank {
+    flex: 0 0 43px; align-self: center; font-weight: 800; font-size: 17px;
+    text-align: center; font-variant-numeric: tabular-nums;
+    border-radius: 6px; padding: 7px 4px; color: #68786f; background: #f1f3f1;
+}
+.vg-queued .vg-queue-rank { color: white; background: #184c37; }
+.vg-card-pool { margin: 10px 0; border: 1px solid #d4e1d7; padding: 12px; border-radius: 8px; background: white; }
+.vg-card-pool summary { font-weight: 700; color: #184c37; cursor: pointer; }
+.vg-pool-option {
+    display: flex; align-items: flex-start; gap: 10px; padding: 9px 0;
+    border-top: 1px solid #e4ebe5; cursor: pointer;
+}
+.vg-pool-option input[type="checkbox"] {
+    width: 19px; height: 19px; flex: 0 0 19px; margin: 2px 0 0; padding: 0;
+    accent-color: #184c37; cursor: pointer;
+}
+.vg-pool-option input:disabled { cursor: not-allowed; }
+.vg-pool-copy { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.vg-pool-copy strong { font-size: 15px; color: #184c37; }
+.vg-pool-copy > span { font-size: 13px; color: #597064; font-weight: normal; }
+.vg-host-card-name { font-size: 15px; font-weight: 700; margin-top: 6px; color: #184c37; }
+
+/* Separate destructive action from the score increment/decrement controls. */
+.player-card .vg-kick {
+    align-self: flex-start; width: auto; margin: 3px 0 0; padding: 5px 10px;
+    border-radius: 5px; border: 1px solid #bd2636; background: white;
+    color: #bd2636; font-size: 12px; font-weight: 700; line-height: 1.2;
+    cursor: pointer;
+}
+.player-card .vg-kick:hover:not(:disabled) { background: #bd2636; color: white; }
+.player-card .vg-kick:disabled { opacity: .5; cursor: not-allowed; }
+
+/* The fixed hand replaces the old random card selection screen. */
+.vg-hand-card {
+    border: 1px solid #cfdfd2; border-radius: 10px; background: #f8fbf8;
+    margin: 12px 0; padding: 14px; color: #184c37;
+}
+.vg-card-heading { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.vg-card-heading h3 { margin: 0; font-size: 18px; color: #184c37; }
+.vg-hand-card p { margin: 8px 0; font-size: 14px; line-height: 1.4; }
+.vg-hand-card button { width: 100%; }
+.vg-hand-locked, .vg-hand-expired, .vg-hand-used { background: #f0f2ef; border-color: #dce0dc; }
+.vg-card-status { font-size: 12px; white-space: nowrap; font-weight: 700; padding: 4px 8px; border-radius: 5px; color: #526358; background: #e2e7e2; }
+.vg-status-ready { color: #184c37; background: #dce9df; }
+.vg-status-requested { color: #8d1d2c; background: #f9e2e4; }
+.vg-status-used { color: #fff; background: #526358; }
+.vg-card-status-list { display: grid; gap: 7px; margin-top: 9px; }
+.vg-card-status-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 14px; }
+.vg-card-summary { margin: 10px 0; }
+.vg-card-summary p { margin: 5px 0; }
+.vg-guess { display: grid; gap: 12px; padding: 16px; text-align: left; }
+.vg-guess input { width: 100%; box-sizing: border-box; padding: 12px; font: inherit; border: 1px solid #b4c9bb; border-radius: 8px; }
+.vg-guess-last { color: #bd2636; font-weight: 700; }

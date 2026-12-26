@@ -18,6 +18,10 @@ jobs:
   deploy:
     runs-on: ubuntu-latest
 
+    defaults:
+      run:
+        working-directory: ./party-games
+
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
@@ -29,6 +33,7 @@ jobs:
         with:
           node-version: lts/*
           cache: npm
+          cache-dependency-path: party-games/package-lock.json
 
       - name: Install dependencies
         run: npm ci
@@ -40,7 +45,7 @@ jobs:
 
       - uses: actions/upload-pages-artifact@v5
         with:
-          path: ./dist
+          path: ./party-games/dist
 
       - uses: actions/deploy-pages@v5
         id: deployment
